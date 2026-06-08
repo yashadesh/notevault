@@ -25,9 +25,15 @@
   <button class="theme" id="theme" aria-label="Toggle dark mode">◐</button>
   <aside class="sidebar" aria-label="Main navigation">
     <a class="brand" href="#home"><span class="logo">N</span>NoteVault</a>
-    <nav class="nav" id="nav">
-      <a class="active" href="#home">Home</a><a href="#subjects">Subjects</a><a href="#tracker">Live Tracker</a><a href="#todo">To-Do</a><a href="#bookmarks">Bookmarks</a><a href="#about">About</a>
-    </nav>
+ <nav class="nav" id="nav">
+  <a class="active" href="#home">Home</a>
+  <a href="#subjects">Subjects</a>
+  <a href="#syllabus">Syllabus</a>
+  <a href="#pyqs">PYQs</a>
+  <a href="#tracker">Live Tracker</a>
+  <a href="#todo">To-Do</a>
+  <a href="#about">About</a>
+</nav>
     <div class="profile"><span class="avatar" id="avatar">A</span><div><strong id="userName">Aarav Engineer</strong><br><small>Your study space</small></div></div>
   </aside>
   <main>
@@ -75,9 +81,78 @@
         </article>
       </div>
     </section>
+    <section class="section" id="syllabus">
+
+  <h2>
+    <span class="underline">Syllabus Hub</span>
+  </h2>
+
+  <p>
+    Organize semester-wise and subject-wise syllabus documents.
+  </p>
+
+  <div class="grid">
+
+    <article class="card subject">
+      <h3>Semester 1</h3>
+      <p>All Semester 1 syllabus files.</p>
+      <button class="view">Open</button>
+    </article>
+
+    <article class="card subject">
+      <h3>Semester 2</h3>
+      <p>All Semester 2 syllabus files.</p>
+      <button class="view">Open</button>
+    </article>
+
+    <article class="card subject">
+      <h3>Syllabus Progress</h3>
+      <p>Track unit completion and coverage.</p>
+      <button class="view">Track</button>
+    </article>
+
+  </div>
+<section class="section" id="pyqs">
+
+  <h2>
+    <span class="underline">PYQ Vault</span>
+  </h2>
+
+  <p>
+    Access previous year papers and important questions.
+  </p>
+
+  <div class="grid">
+
+    <article class="card subject">
+      <h3>Subject-wise PYQs</h3>
+      <button class="view">Open</button>
+    </article>
+
+    <article class="card subject">
+      <h3>Year-wise Papers</h3>
+      <button class="view">Open</button>
+    </article>
+
+    <article class="card subject">
+      <h3>Repeated Questions</h3>
+      <button class="view">Open</button>
+    </article>
+
+  </div>
+
+</section>
+
+</section>
     <section class="section" id="tracker"><h2>Live In-Demand Tracker <span class="trend" id="trendBadge">Trending</span></h2><article class="card tracker" id="trackerRows"></article></section>
-    <section class="section" id="todo"><h2>To-Do Study Planner</h2><div class="todo-wrap"><form class="card form" id="todoForm"><input class="field" id="taskTitle" placeholder="Revise matrices, finish lab record..." required aria-label="Task title"><select class="field" id="taskSubject" aria-label="Task subject"></select><select class="field" id="taskPriority" aria-label="Priority"><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select><input class="field" id="taskDue" type="datetime-local" required aria-label="Due date and time"><button class="cta" type="submit">Add Task</button></form><article class="card form"><strong id="todoSummary">0 of 0 tasks completed today</strong><div class="progress"><span id="todoProgress"></span></div><div class="filters" id="todoFilters"></div><div id="tasks"></div></article></div></section>
-    <section class="section" id="bookmarks"><h2>Recently Added Notes</h2><div class="notes-row" id="recentNotes"></div></section>
+    <section class="section" id="todo"><h2>To-Do Study P</section>lanner</h2><div class="todo-wrap"><form class="card form" id="todoForm"><input class="field" id="taskTitle" placeholder="Revise matrices, finish lab record..." required aria-label="Task title"><select class="field" id="taskSubject" aria-label="Task subject"></select><select class="field" id="taskPriority" aria-label="Priority"><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select><input class="field" id="taskDue" type="datetime-local" required aria-label="Due date and time"><button class="cta" type="submit">Add Task</button></form><article class="card form"><strong id="todoSummary">0 of 0 tasks completed today</strong><div class="progress"><span id="todoProgress"></span></div><div class="filters" id="todoFilters"></div><div id="tasks"></div></article></div></section>
+    <section class="section" id="recentUploads">
+  <h2>
+    <span class="underline">Recent Uploads</span>
+  </h2>
+
+  <div class="notes-row" id="recentNotes"></div>
+</section>
     <section class="section card form" id="about"><h2>About NoteVault</h2><p>Built for first and second year engineering students who want notes, trends, planning, and academic help in one warm dashboard.</p></section>
   </main>
   <footer><strong>NoteVault</strong> · Your semester, organized. · Sem 1: 22.5 credits · Sem 2: 22.0 credits · Total: 44.5 credits · Made with coffee for students, by students · <a href="#about">About</a> · <a href="mailto:hello@notevault.local">Contact</a></footer>
