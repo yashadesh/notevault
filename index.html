@@ -23,10 +23,30 @@
   <a href="#tracker">Live Tracker</a>
   <a href="#todo">To-Do</a>
   <a href="#about">About</a>
+
+  <button
+  id="adminBtn"
+  class="pill"
+  type="button"
+>
+  Admin
+</button>  
 </nav>
     <div class="profile"><span class="avatar" id="avatar">A</span><div><strong id="userName">Aarav Engineer</strong><br><small>Your study space</small></div></div>
   </aside>
   <main>
+    <div class="card search-wrapper">
+  <input
+    type="text"
+    id="globalSearch"
+    class="field"
+    placeholder="🔍 Search subjects, notes, tutorials..."
+    aria-label="Global Search"
+    autocomplete="off"
+  >
+</div>    
+           
+
     <section class="section hero" id="home">
       <div>
         <div class="eyebrow">NoteVault</div>
@@ -45,6 +65,8 @@
         <div class="steam"></div><div class="steam s2"></div><div class="steam s3"></div><div class="coffee"></div><div class="note">Today's plan<br>Revise<br>Practice<br>Sleep</div>
         <div class="books"><div class="book b1"></div><div class="book b2"></div><div class="book b3"></div></div><div class="pencil"></div><div class="plant"></div>
       </div>
+      
+
     </section>
     <section class="section" id="subjects"><h2><span class="underline">Subject Vault</span></h2><p class="muted">All 20 first-year subjects, sorted with credits, types, and quick note access.</p><div class="tabs" id="semTabs"></div><div class="grid" id="subjectGrid"></div></section>
     <section class="section" id="subjectStudio">
@@ -135,7 +157,8 @@
 
 </section>
     <section class="section" id="tracker"><h2>Live In-Demand Tracker <span class="trend" id="trendBadge">Trending</span></h2><article class="card tracker" id="trackerRows"></article></section>
-    <section class="section" id="todo"><h2>To-Do Study P</section>lanner</h2><div class="todo-wrap"><form class="card form" id="todoForm"><input class="field" id="taskTitle" placeholder="Revise matrices, finish lab record..." required aria-label="Task title"><select class="field" id="taskSubject" aria-label="Task subject"></select><select class="field" id="taskPriority" aria-label="Priority"><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select><input class="field" id="taskDue" type="datetime-local" required aria-label="Due date and time"><button class="cta" type="submit">Add Task</button></form><article class="card form"><strong id="todoSummary">0 of 0 tasks completed today</strong><div class="progress"><span id="todoProgress"></span></div><div class="filters" id="todoFilters"></div><div id="tasks"></div></article></div></section>
+    <section class="section" id="todo">
+  <h2>To-Do Study Planner</h2><div class="todo-wrap"><form class="card form" id="todoForm"><input class="field" id="taskTitle" placeholder="Revise matrices, finish lab record..." required aria-label="Task title"><select class="field" id="taskSubject" aria-label="Task subject"></select><select class="field" id="taskPriority" aria-label="Priority"><option value="high">High priority</option><option value="medium">Medium priority</option><option value="low">Low priority</option></select><input class="field" id="taskDue" type="datetime-local" required aria-label="Due date and time"><button class="cta" type="submit">Add Task</button></form><article class="card form"><strong id="todoSummary">0 of 0 tasks completed today</strong><div class="progress"><span id="todoProgress"></span></div><div class="filters" id="todoFilters"></div><div id="tasks"></div></article></div></section>
     <section class="section" id="recentUploads">
   <h2>
     <span class="underline">Recent Uploads</span>
@@ -144,9 +167,53 @@
   <div class="notes-row" id="recentNotes"></div>
 </section>
     <section class="section card form" id="about"><h2>About NoteVault</h2><p>Built for first and second year engineering students who want notes, trends, planning, and academic help in one warm dashboard.</p></section>
+    
   </main>
   <footer><strong>NoteVault</strong> · Your semester, organized. · Sem 1: 22.5 credits · Sem 2: 22.0 credits · Total: 44.5 credits · Made with coffee for students, by students · <a href="#about">About</a> · <a href="mailto:hello@notevault.local">Contact</a></footer>
-  
+  <div
+  class="card admin-panel"
+  id="adminPanel"
+  style="display:none"
+>
+  <h3>Admin Login</h3>
+
+  <input
+    id="adminEmail"
+    class="field"
+    type="email"
+    placeholder="Admin Email"
+  >
+
+  <input
+    id="adminPassword"
+    class="field"
+    type="password"
+    placeholder="Password"
+  >
+
+  <button
+    class="cta"
+    id="adminLoginBtn"
+  >
+    Login
+  </button>
+
+  <button
+    class="pill"
+    id="adminCloseBtn"
+  >
+    Close
+  </button>
+
+</div>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/uploads.js"></script>
+<script src="assets/js/subjects.js"></script>
+<script src="assets/js/tracker.js"></script>
+<script src="assets/js/todo.js"></script>
+<script src="assets/js/search.js"></script>
+<script src="assets/js/auth.js"></script>
 <script src="assets/js/app.js"></script>
+
 </body>
 </html>

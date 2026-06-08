@@ -26,6 +26,7 @@ const todoRoutes = require('./routes/todoRoutes');
 const trackerRoutes = require('./routes/trackerRoutes');
 const searchRoutes = require('./routes/searchRoutes');
 const adminRoutes = require('./routes/adminRoutes');
+
 const chatbotRoutes = require('./routes/chatbotRoutes');
 const tutorialRoutes = require('./routes/tutorialRoutes');
 
@@ -34,12 +35,16 @@ global.logger = winston.createLogger({
   transports: [new winston.transports.Console({ format: winston.format.combine(winston.format.timestamp(), winston.format.json()) })]
 });
 
-const required = ['MONGO_URI', 'JWT_SECRET', 'JWT_REFRESH_SECRET', 'REDIS_URL', 'CLIENT_URL'];
+const required = [
+  'JWT_SECRET',
+  'JWT_REFRESH_SECRET',
+  'CLIENT_URL'
+];
 const validateEnv = () => {
   required.forEach((key) => {
     if (!process.env[key]) throw new Error(`${key} is required`);
   });
-  if (process.env.AI_PROVIDER === 'anthropic' && !process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is required for Anthropic.');
+  //if (process.env.AI_PROVIDER === 'anthropic' && !process.env.ANTHROPIC_API_KEY) throw new Error('ANTHROPIC_API_KEY is required for Anthropic.');
   if (!process.env.OPENAI_API_KEY) global.logger.warn('OPENAI_API_KEY is not set; AI fallback will be unavailable.');
 };
 
@@ -48,7 +53,10 @@ const server = http.createServer(app);
 const io = new Server(server, { cors: { origin: process.env.CLIENT_URL, credentials: true } });
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(cors({
+  origin: process.env.CLIENT_URL,
+  credentials: true
+}));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
@@ -68,15 +76,24 @@ app.use(errorHandler);
 
 const start = async () => {
   validateEnv();
-  await connectDB();
-  connectRedis();
-  configureCloudinary();
-  await seedSubjects();
-  await seedTracker(subjects);
+
+  // await connectDB();
+  // connectRedis();
+
+  // configureCloudinary();
+
+  // await seedSubjects();
+  // await seedTracker(subjects);
+
   registerTrackerSocket(io);
+
   cron.schedule('*/30 * * * *', decayTrackerScores);
+
   const port = Number(process.env.PORT || 5000);
-  server.listen(port, () => global.logger.info(`NoteVault API listening on ${port}`));
+
+  server.listen(port, () =>
+    global.logger.info(`NoteVault API listening on ${port}`)
+  );
 };
 
 start().catch((error) => {
